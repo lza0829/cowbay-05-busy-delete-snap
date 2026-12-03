@@ -77,3 +77,19 @@ th, td { padding: 9px 10px; border-bottom: 1px solid var(--线); text-align: lef
 th { background: #f3f6fa; color: var(--次); font-weight: 600; }
 .空 { color: var(--次); }
 .错 { color: #a33; white-space: pre-wrap; }
+.选 {
+  font: inherit; border: 1px solid var(--线); background: #fff; color: var(--墨);
+  border-radius: 8px; padding: 8px 10px; font-weight: 600; max-width: 320px;
+}
+button.红 { background: #a33; border-color: #a33; color: #fff; }
+.格 .项 b.忙 { color: #a33; }
+.格 .项 b.闲 { color: #1d7a45; }
+.格 .项 b.号 { font-size: 14px; letter-spacing: 0.02em; word-break: break-all; }
+.凭 { color: #1d5c8f; background: #eaf3fb; border: 1px solid #c4d9ee; border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; }
+.小节 { margin: 16px 0 8px; font-size: 15px; color: var(--次); }
+.票行 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.票 { border: 1px solid var(--线); border-radius: 8px; padding: 9px 11px; background: #f7faf8; font-size: 13px; }
+.票.过 { border-color: #bcdcc6; background: #eef8f1; }
+.票.未 { border-color: #e3bcc0; background: #fbeeee; }
+.票 strong { display: block; margin-bottom: 4px; }
+.票 span { color: var(--次); }

@@ -6,7 +6,7 @@ from app.modules import 影卷栈
     "层叠世代钉": "空桩待实装",
     "克隆互斥闸": "空桩待实装",
     "回滚封印写": "空桩待实装",
-    "忙点删快照": "空桩待实装",
+    "忙点删快照": "已实装：有引用强删必红落删账，释克隆归零后再删才许作废",
     "跨卷串层禁": "空桩待实装",
     "快照幂等键": "空桩待实装",
     "层容量闸": "空桩待实装",
@@ -31,9 +31,11 @@ def 初始化库() -> None:
     try:
         影卷栈.初始化(c)
         for 名, 说明 in 空桩说明.items():
+            态 = "实" if 名 == "忙点删快照" else "空"
             c.execute(
-                "INSERT OR IGNORE INTO 空桩(名,说明,态) VALUES(?,?,?)",
-                (名, 说明, "空"),
+                "INSERT INTO 空桩(名,说明,态) VALUES(?,?,?)"
+                " ON CONFLICT(名) DO UPDATE SET 说明=excluded.说明, 态=excluded.态",
+                (名, 说明, 态),
             )
         if c.execute("SELECT COUNT(*) FROM 卷册").fetchone()[0] == 0:
             影卷栈.演示清台(c)
